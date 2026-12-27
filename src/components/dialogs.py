@@ -49,7 +49,7 @@ def create_class_dialog(teacher_id):
 
 @st.dialog("Share class link")
 def share_class_dialog(name, code):
-    app_url = st.secrets.get("APP_URL", "https://your-app-name.streamlit.app").rstrip("/")
+    app_url = st.secrets.get("APP_URL", "https://attendly-app.streamlit.app").rstrip("/")
     join_url = f"{app_url}/?join-code={code}"
     out = io.BytesIO()
     segno.make(join_url).save(out, kind="png", scale=10, border=1)

@@ -1,3 +1,36 @@
+<div align="center">
+
+# Attendance that takes itself.
+
+**Take a class photo or record voices, check the result, and save.**
+
+[**🚀 Open Attendly**](https://attendly-app.streamlit.app)
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-database-3FCF8E?logo=supabase&logoColor=white)
+
+<img src="docs/screenshots/present.png" alt="present dashboard" width="900">
+
+<br><sub>Attendance via student face detection</sub>
+</div>
+
+
+<img src="docs/screenshots/teacher.png" alt="Teacher dashboard" width="900">
+
+</div>
+
+| 📸 By photo | 🎙️ By voice | ✍️ By hand |
+|:---:|:---:|:---:|
+| Match faces in a class picture | Match students' voice samples | Mark or correct before saving |
+
+<div align="center">
+<img src="docs/screenshots/student.png" alt="Student attendance overview" width="750">
+<br><sub>Students can follow their own attendance. Screenshots show test data.</sub>
+</div>
+
+---
+
 # Attendly – attendance for every institution (Streamlit)
 
 Face, voice and manual attendance for schools, colleges, universities, polytechnics, madrasas, coaching centres and training institutes.

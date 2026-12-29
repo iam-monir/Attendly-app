@@ -1,5 +1,5 @@
 streamlit>=1.52
-numpy
+numpy>=2.3.2,<2.5
 pandas
 
 # Face recognition

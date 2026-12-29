@@ -69,20 +69,20 @@ TEST_ACCOUNTS = [
 
 def test_accounts():
     show("""<style>
-    .st-key-test_accounts {background:#FFF7D6; border:2px solid #F5B301; border-radius:16px; padding:20px; margin-top:24px}
-    .st-key-test_accounts code {font-size:20px; font-weight:700}
+    .st-key-test_accounts {background:#FFFBEB; border:1.5px solid #F5B301; border-radius:12px;
+        padding:12px 16px; margin:18px auto 0; max-width:580px; gap:6px}
+    .st-key-test_accounts pre {padding:6px 36px 6px 10px !important}
+    .st-key-test_accounts code {font-size:15px; font-weight:700}
     .st-key-test_accounts [data-testid="stCode"] * {opacity:1 !important; visibility:visible !important}
     </style>""")
     with st.container(key="test_accounts"):
-        st.markdown("### 🔑 Test accounts")
-        st.markdown(f"Select **{TEST_INSTITUTION}** and the role, then copy and sign in.")
-        for col, (role, username, password) in zip(st.columns(3), TEST_ACCOUNTS):
-            with col:
-                st.markdown(f"#### {role}")
-                st.caption("Username")
-                st.code(username, language=None)
-                st.caption("Password")
-                st.code(password, language=None)
+        st.markdown("**🔑 Test accounts**")
+        st.caption(f"Select {TEST_INSTITUTION} and your role, then copy and sign in.")
+        for role, username, password in TEST_ACCOUNTS:
+            c1, c2, c3 = st.columns([1, 2, 2], vertical_alignment="center")
+            c1.markdown(f"**{role}**")
+            c2.code(username, language=None)
+            c3.code(password, language=None)
 
 
 def footer():

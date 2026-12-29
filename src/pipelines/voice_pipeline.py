@@ -3,6 +3,7 @@ import numpy as np
 import io
 import librosa
 import streamlit as st
+import logging
 
 
 @st.cache_resource
@@ -11,18 +12,14 @@ def load_voice_encoder():
 
 
 def get_voice_embedding(audio_bytes):
-    step = "loading the voice model"
     try:
         encoder = load_voice_encoder()
-        step = "reading the recording"
         audio, sr = librosa.load(io.BytesIO(audio_bytes), sr=16000)
-        step = "cleaning the audio"
         wav = preprocess_wav(audio)
-        step = "creating the voice print"
         return encoder.embed_utterance(wav).tolist()
-    except Exception as e:
-        st.error(f"Voice error while {step}")
-        st.exception(e)
+    except Exception:
+        logging.exception("Voice embedding failed")
+        st.error("Could not process the recording. Please record again.")
         return None
     
 

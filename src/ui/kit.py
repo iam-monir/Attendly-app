@@ -58,9 +58,38 @@ def page_title(eyebrow, title):
     show(f'<div class="at-muted">{esc(eyebrow)}</div><h1 style="margin:0 0 .6rem">{esc(title)}</h1>')
 
 
+# Put ONLY test-institution accounts here: everyone can see these
+TEST_INSTITUTION = "Dinajpur Polytechnic Institute"
+TEST_ACCOUNTS = [
+    ("Teacher", "rabbysir", "rabbysir123"),
+    ("Student", "moniruzzaman", "12345678"),
+    ("Admin", "monir", "monir123"),
+]
+
+
+def test_accounts():
+    show("""<style>
+    .st-key-test_accounts {background:#FFF7D6; border:2px solid #F5B301; border-radius:16px; padding:20px; margin-top:24px}
+    .st-key-test_accounts code {font-size:20px; font-weight:700}
+    .st-key-test_accounts [data-testid="stCode"] * {opacity:1 !important; visibility:visible !important}
+    </style>""")
+    with st.container(key="test_accounts"):
+        st.markdown("### 🔑 Test accounts")
+        st.markdown(f"Select **{TEST_INSTITUTION}** and the role, then copy and sign in.")
+        for col, (role, username, password) in zip(st.columns(3), TEST_ACCOUNTS):
+            with col:
+                st.markdown(f"#### {role}")
+                st.caption("Username")
+                st.code(username, language=None)
+                st.caption("Password")
+                st.code(password, language=None)
+
+
 def footer():
+    if not st.session_state.get("user"):  # only before sign-in
+        test_accounts()
     show(f'<div class="at-footer">Designed and built by <b>{esc(OWNER)}</b> · <a href="{PORTFOLIO_URL}" target="_blank">Portfolio</a> · '
-         f'<a href="{GITHUB_URL}" target="_blank">GitHub</a><small>{esc(CREDIT)}</small></div>')
+         f'<a href="{GITHUB_URL}" target="_blank">GitHub</a></div>')
 
 
 def empty(title, text):
